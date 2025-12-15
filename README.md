@@ -11,12 +11,10 @@ A real-time Computer Vision system that recognizes American Sign Language digits
 ---
 
 ## 📸 Demo & Reference
-
 | Live Prediction | ASL Reference |
 | :---: | :---: |
-| ![Live Demo](https://github.com/raffaeletw/American-Sign-Language-Digit-Recognizer/blob/main/demo_pic_8.png?raw=true) | ![Live Demo](https://github.com/raffaeletw/American-Sign-Language-Digit-Recognizer/blob/main/demo_pic_8.png?raw=true) | ![ASL Digits](dataset-cover.png) | |
+| ![Live Demo](https://github.com/raffaeletw/American-Sign-Language-Digit-Recognizer/blob/main/demo_pic_8.png?raw=true) | ![ASL Digits](dataset-cover.png) |
 | *Model correctly identifying "8"* | *Target gestures (0-9)* |
-
 ---
 
 ## ⚡ Key Features
