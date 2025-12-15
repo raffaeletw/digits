@@ -14,7 +14,7 @@ A real-time Computer Vision system that recognizes American Sign Language digits
 
 | Live Prediction | ASL Reference |
 | :---: | :---: |
-| ![Live Demo](https://github.com/raffaeletw/American-Sign-Language-Digit-Recognizer/blob/main/demo_pic_8.png?raw=true) | ![ASL Digits](asl_reference.jpg) |
+| ![Live Demo](https://github.com/raffaeletw/American-Sign-Language-Digit-Recognizer/blob/main/demo_pic_8.png?raw=true) | ![ASL Digits]([asl_reference.jpg](https://github.com/raffaeletw/American-Sign-Language-Digit-Recognizer/blob/main/dataset-cover.jpg)) |
 | *Model correctly identifying "8"* | *Target gestures (0-9)* |
 
 ---
