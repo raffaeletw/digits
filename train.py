@@ -1,4 +1,5 @@
 import argparse
+import os  # <--- ADDED THIS (Critical for saving)
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -21,7 +22,7 @@ def get_args():
 
 
 def train(args):
-    # 1. Device Config (Apple Silicon specific optimization)
+    # 1. Device Config
     if torch.backends.mps.is_available():
         device = torch.device("mps")
         print("Using Apple MPS (Metal Performance Shaders) acceleration.")
@@ -33,15 +34,20 @@ def train(args):
         print("Using CPU. (Warning: This might be slow)")
 
     # 2. Data Preparation
-    # We MUST resize images to 64x64 because our Model's Linear layer expects exactly that input size.
-    transform = transforms.Compose([
+    # We apply robust transforms to EVERYTHING.
+    # This teaches the model to handle rotation and bad lighting.
+    data_transform = transforms.Compose([
         transforms.Resize((64, 64)),
+        transforms.RandomRotation(15),  # Handle crooked hands
+        transforms.ColorJitter(brightness=0.2, contrast=0.2),  # Handle webcam lighting
+        transforms.RandomResizedCrop(64, scale=(0.9, 1.0)),  # Slight zoom variance
         transforms.ToTensor(),
     ])
 
-    full_dataset = SignLanguageDataset(args.data_dir, transform=transform)
+    # Load the dataset with these transforms
+    full_dataset = SignLanguageDataset(args.data_dir, transform=data_transform)
 
-    # Split: 80% Train, 20% Validation (Standard Science Practice)
+    # Split: 80% Train, 20% Validation
     train_size = int(0.8 * len(full_dataset))
     val_size = len(full_dataset) - train_size
     train_dataset, val_dataset = random_split(full_dataset, [train_size, val_size])
@@ -53,33 +59,33 @@ def train(args):
 
     # 3. Model Setup
     model = SimpleCNN().to(device)
-    criterion = nn.CrossEntropyLoss()  # Standard for multi-class classification
+    criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=args.lr)
 
     # 4. The Loop
     for epoch in range(args.epochs):
-        model.train()  # Set mode to training (enables Dropout/BatchNorm)
+        model.train()
         running_loss = 0.0
 
         for images, labels in train_loader:
             images, labels = images.to(device), labels.to(device)
 
-            # A. Forward Pass
+            # Forward Pass
             outputs = model(images)
             loss = criterion(outputs, labels)
 
-            # B. Backward Pass (The Learning)
-            optimizer.zero_grad()  # Clear old gradients
-            loss.backward()  # Calculate new gradients
-            optimizer.step()  # Update weights
+            # Backward Pass
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
 
             running_loss += loss.item()
 
-        # Validation Step (Check how we are doing on unseen data)
-        model.eval()  # Set mode to evaluation
+        # Validation Step
+        model.eval()
         correct = 0
         total = 0
-        with torch.no_grad():  # Don't calculate gradients for validation (saves memory)
+        with torch.no_grad():
             for images, labels in val_loader:
                 images, labels = images.to(device), labels.to(device)
                 outputs = model(images)
@@ -92,7 +98,10 @@ def train(args):
 
         print(f"Epoch [{epoch + 1}/{args.epochs}] Loss: {avg_loss:.4f} | Val Accuracy: {accuracy:.2f}%")
 
-    # 5. Save Artifacts
+    # 5. Save Artifacts (Robustly)
+    # Create directory if it doesn't exist
+    os.makedirs(os.path.dirname(args.save_path), exist_ok=True)
+
     torch.save(model.state_dict(), args.save_path)
     print(f"Model saved to {args.save_path}")
 
