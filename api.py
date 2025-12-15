@@ -44,7 +44,8 @@ transform = transforms.Compose([
 async def predict(file: UploadFile = File(...)):
     # A. Read Image Bytes
     image_data = await file.read()
-    image = Image.open(io.BytesIO(image_data)).convert('RGB')
+    image = Image.open(io.BytesIO(image_data)).convert('L')
+    image.resize((64, 64)).save("debug_view.jpg")
 
     # B. Preprocess
     tensor = transform(image).unsqueeze(0).to(DEVICE)  # Add batch dimension -> (1, 3, 64, 64)

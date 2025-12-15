@@ -8,7 +8,7 @@ class SimpleCNN(nn.Module):
 
         # Block 1: Input (3, 64, 64) -> Output (16, 32, 32)
         self.block1 = nn.Sequential(
-            nn.Conv2d(in_channels=3, out_channels=16, kernel_size=3, padding=1),
+            nn.Conv2d(in_channels=1, out_channels=16, kernel_size=3, padding=1),
             nn.BatchNorm2d(16),  # Professional touch: Stabilizes training
             nn.ReLU(),
             nn.MaxPool2d(kernel_size=2, stride=2)

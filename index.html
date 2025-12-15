@@ -64,11 +64,21 @@
         async function predict() {
             if (!isPredicting) return;
 
-            // Draw video frame to canvas
             const context = canvas.getContext('2d');
-            context.drawImage(video, 0, 0, 400, 400);
 
-            // Convert canvas to blob (image file)
+            // --- CROP LOGIC START ---
+            // The Green Box is 200x200, centered in a 400x400 video.
+            // Math:
+            // Center is (200, 200).
+            // Top-Left of box is (100, 100).
+            // Width=200, Height=200.
+
+            // Syntax: drawImage(source, srcX, srcY, srcW, srcH, destX, destY, destW, destH)
+            // We take the center 200x200 from video, and stretch it to fill the 400x400 canvas
+            context.drawImage(video, 100, 100, 200, 200, 0, 0, 400, 400);
+            // --- CROP LOGIC END ---
+
+            // Convert cropped canvas to blob and send
             canvas.toBlob(async (blob) => {
                 const formData = new FormData();
                 formData.append('file', blob, 'image.jpg');
