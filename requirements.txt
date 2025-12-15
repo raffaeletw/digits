@@ -1,0 +1,12 @@
+# Core ML Stack
+torch
+torchvision
+numpy<2
+
+# Data Processing
+Pillow
+
+# Web Server & API
+fastapi
+uvicorn
+python-multipart
