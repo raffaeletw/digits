@@ -1,4 +1,4 @@
-# 🖐️ SignAI: Real-Time ASL Digit Recognizer
+<img width="1440" height="900" alt="8" src="https://github.com/user-attachments/assets/ac7573c8-c637-42ab-820a-f1e954fbd31c" /># 🖐️ SignAI: Real-Time ASL Digit Recognizer
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0-EE4C2C?logo=pytorch)
@@ -15,7 +15,8 @@ A robust Computer Vision system that recognizes American Sign Language (ASL) dig
 
 | System In Action | ASL Digit Reference |
 | :---: | :---: |
-| ![Live Demo Screenshot](demo_screenshot.jpg) <br> *Real-time inference via FastAPI* | ![ASL Reference](asl_reference.jpg) <br> *The target gestures (0-9)* |
+| ![Live Demo Screenshot](<img width="1440" height="900" alt="8" src="https://github.com/user-attachments/assets/dbd9098f-1574-4d34-91a3-874a26f4de88" />)
+ <br> *Real-time inference via FastAPI* | ![ASL Reference](asl_reference.jpg) <br> *The target gestures (0-9)* |
 
 > **Note:** To replicate the results, ensure you use a **dark background** (e.g., a black t-shirt) to provide contrast for the computer vision model.
 
