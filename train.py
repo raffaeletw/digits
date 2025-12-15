@@ -26,8 +26,7 @@ def train(args):
     device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     print(f"Using device: {device}")
 
-    # 2. Data Preparation - SIMPLIFIED
-    # We removed RandomResizedCrop. It was likely making images unreadable.
+    # 2. Data Preparation
     train_transform = transforms.Compose([
         transforms.Resize((64, 64)),
         transforms.RandomRotation(10),  # Gentle rotation only
@@ -104,7 +103,7 @@ def train(args):
         print(f"Epoch [{epoch + 1}/{args.epochs}] Loss: {avg_loss:.4f} | Val Acc: {accuracy:.2f}%")
 
         if len(unique_preds) == 1:
-            print(f"⚠️ WARNING: Model is collapsing! It only predicts: {list(unique_preds)[0]}")
+            print(f"WARNING: Model is collapsing! It only predicts: {list(unique_preds)[0]}")
 
     # 6. Save Artifacts
     os.makedirs(os.path.dirname(args.save_path), exist_ok=True)
